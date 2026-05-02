@@ -1,0 +1,83 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/home/home",
+    "pages/publish/publish",
+    "pages/me/me",
+    "pages/publishSuccess/publishSuccess",
+    "pages/Detail/Detail",
+    "pages/publish2/publish2",
+    "pages/check/check",
+    "pages/UserInfo/UserInfo",
+    "pages/privacy/privacy",
+    "pages/clockin",
+    "pages/clockin/clockin",
+    "pages/disposeClockin/disposeClockin"
+  ],
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationStyle": "custom"
+  },
+  "privacy": {
+    "path": "privacy.json"
+  },
+  "privacyItems": [
+    {
+      "key": "location",
+      "desc": "用于获取用户当前位置以校验打卡点位"
+    },
+    {
+      "key": "nfc",
+      "desc": "用于识别NFC卡完成现场打卡"
+    }
+  ],
+  "tabBar": {
+    "color": "#666666",
+    "selectedColor": "#00CD00",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "隐患地图",
+        "iconPath": "/static/tabbar/地图（未选中）.png",
+        "selectedIconPath": "/static/tabbar/地图 (选中).png"
+      },
+      {
+        "pagePath": "pages/publish/publish",
+        "text": "巡查上报",
+        "iconPath": "/static/tabbar/道路巡查 (未选中).png",
+        "selectedIconPath": "/static/tabbar/道路巡查 (选中).png"
+      },
+      {
+        "pagePath": "pages/UserInfo/UserInfo",
+        "text": "我的信息",
+        "iconPath": "/static/tabbar/我的（未选中）.png",
+        "selectedIconPath": "/static/tabbar/我的 (选中).png"
+      }
+    ]
+  },
+  "style": "v2",
+  "renderer": "skyline",
+  "rendererOptions": {
+    "skyline": {
+      "defaultDisplayBlock": true,
+      "defaultContentBox": true,
+      "tagNameStyleIsolation": "isolated",
+      "disableABTest": true,
+      "sdkVersionBegin": "3.0.0",
+      "sdkVersionEnd": "15.255.255"
+    }
+  },
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于获取您的位置进行病害上报"
+    }
+  },
+  "requiredPrivateInfos": [
+    "getLocation"
+  ]
+}

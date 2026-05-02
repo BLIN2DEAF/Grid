@@ -1,0 +1,135 @@
+/* ===================== 整体容器 ===================== */
+.container {
+  min-height: 100vh;
+  background: linear-gradient(to bottom, #f7f3d3 0%, #c5df69 100%);
+  padding-bottom: 120rpx;
+}
+
+/* ===================== 信息区域 ===================== */
+.info-section {
+  background-color: #ffffff;
+  width: 90%;
+  padding: 40rpx;
+  margin: 30rpx auto; /*居中 + 上下留空 */
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08); /* 阴影更柔和自然 */
+}
+
+.section-title {
+  font-size: 38rpx;
+  font-weight: bold;
+  color: rgb(5, 5, 5);
+  margin-bottom: 30rpx; /* 标题与内容间距加大 */
+  text-align: center; /* 标题居中更美观（如你添加了标题） */
+}
+
+.info-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 32rpx; /* 减少过于稀疏的间距，更紧凑美观 */
+}
+
+.description-item {
+  flex-direction: column;
+}
+
+.label {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: rgb(34, 29, 29);
+  width: 140rpx;
+  flex-shrink: 0;
+  line-height: 1.4;
+}
+
+.value {
+  font-size: 32rpx;
+  color: #333;
+  flex: 1;
+  line-height: 1.5; /* 提升阅读体验 */
+}
+
+.description-item .value {
+  margin-top: 10rpx;
+  line-height: 1.6; /* 描述文字更宽松 */
+}
+
+/* ===================== 图片区域 ===================== */
+.image-section {
+  background-color: #ffffff;
+  width: 90%;
+  padding: 40rpx;
+  margin: 30rpx auto; /* 居中 + 上下留空，和 info-section 对齐 */
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
+}
+
+.image-grid {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 20rpx; /* 图片之间的间隙更自然 */
+}
+
+.image-item {
+  width: calc(50% - 10rpx); /* 两图并排，每张占约一半，减去间隙的一半 */
+  height: 320rpx; /* 稍微增大图片展示面积，更清晰 */
+  border-radius: 12rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1); /* 图片也有轻微阴影，层次感 */
+}
+
+.detail-image {
+  width: 330rpx;
+  height: 300rpx;
+  object-fit: cover;
+  border-radius: 12rpx;
+}
+
+/* 单张图片时占满宽度（可选，如果想更灵活） */
+.image-grid .image-item:first-child:last-child {
+  width: 100%;
+  margin: 0 auto;
+  display: block;
+}
+
+/* ===================== 底部占位（防止内容被按钮遮挡）===================== */
+.bottom-placeholder {
+  height: 120rpx;
+}
+
+/* ===================== 底部按钮区域 ===================== */
+.button-section {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 24rpx 30rpx;
+  background-color: #ffffff;
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.1); /* 底部阴影更自然 */
+  z-index: 100; /* 防止被其他内容覆盖 */
+}
+
+.btn {
+  width: 48%;
+  height: 80rpx;
+  line-height: 80rpx;
+  font-size: 30rpx;
+  border-radius: 40rpx;
+  text-align: center;
+  font-weight: 500;
+  border: none;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1); /* 按钮轻微阴影，立体感 */
+}
+
+.btn-secondary {
+  background-color: #e0e0e0;
+  color: #333;
+}
+
+.btn-primary {
+  background-color: #007aff;
+  color: #ffffff;
+}

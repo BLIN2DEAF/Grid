@@ -1,0 +1,162 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24rpx;
+  background: linear-gradient(180deg, #eff2fa 0%, #5d94e7 100%);
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.image-upload-section {
+  margin-top: 100rpx;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.image-upload {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.uploaded-image {
+  width: 400rpx;
+  height: 300rpx;
+  border-radius: 12rpx;
+  background-color: #e8ecef;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+.progress-bar {
+  width: 300rpx;
+  margin-top: 8rpx;
+  height: 16rpx;
+  border-radius: 8rpx;
+}
+
+.delete-button {
+  position: absolute;
+  top: 10rpx;
+  right: 10rpx;
+  background-color: rgba(255, 0, 0, 0.7);
+  color: white;
+  font-size: 22rpx;
+  padding: 6rpx 6rpx;
+  border-radius: 20rpx;
+  z-index: 10;
+}
+
+.upload-button {
+  width: 50%;
+  background-color: #2d8cf0;
+  color: white;
+  font-size: 28rpx;
+  border-radius: 12rpx;
+  padding: 16rpx 0;
+  margin-top: 16rpx;
+  transition: opacity 0.3s;
+}
+
+.upload-button:disabled {
+  opacity: 0.6;
+}
+
+.location-section {
+  width: 100%;
+  margin: 24rpx 0;
+}
+
+.location-text {
+  font-size: 34rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.select-section {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 16rpx;
+  margin-bottom: 24rpx;
+}
+
+.picker-view1 {
+  width: 200rpx;
+  height: 64rpx;
+  line-height: 64rpx;
+  text-align: center;
+  background-color: #fff;
+  border: 1px solid #d9e2ff;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  color: #333;
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.05);
+}
+.picker-view2 {
+  width: 100rpx;
+  height: 64rpx;
+  line-height: 64rpx;
+  text-align: center;
+  background-color: #fff;
+  border: 1px solid #d9e2ff;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  color: #333;
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.05);
+}
+
+.mileage-input {
+  width: 350rpx;
+  height: 64rpx;
+  background-color: #fff;
+  border: 1px solid #d9e2ff;
+  border-radius: 12rpx;
+  padding: 0 20rpx;
+  font-size: 28rpx;
+  color: #333;
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.05);
+}
+
+.description-section {
+  width: 100%;
+  margin-bottom: 24rpx;
+}
+
+.description-input {
+  width: 100%;
+  height: 160rpx;
+  background-color: #fff;
+  border: 1px solid #d9e2ff;
+  border-radius: 12rpx;
+  padding: 16rpx;
+  font-size: 32rpx;
+  color: #333;
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.05);
+}
+
+.tip-text {
+  font-size: 30rpx;
+  color: rgb(212, 50, 29);
+  margin-top: 12rpx;
+  text-align: center;
+}
+
+.submit-button {
+  width: 50%;
+  background-color: #25a12b;
+  color: rgb(248, 252, 248);
+  font-size: 28rpx;
+  border-radius: 12rpx;
+  padding: 16rpx 0;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+}
+.submit-button:hover {
+  transform: scale(1.02);
+}

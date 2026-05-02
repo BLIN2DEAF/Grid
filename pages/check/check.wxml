@@ -1,0 +1,87 @@
+<view class="container">
+  <!-- 隐患信息区域 -->
+  <view class="card">
+    <view class="card-header">病害信息</view>
+    <view class="info-grid">
+      <view class="info-item">
+        <text class="label">位置:</text>
+        <text class="value">{{location}}</text>
+      </view>
+      <view class="info-item">
+        <text class="label">上报人:</text>
+        <text class="value">{{reporter}}</text>
+      </view>
+      <view class="info-item">
+        <text class="label">上报时间:</text>
+        <text class="value">{{DamageReportTime}}</text>
+      </view>
+      <view class="info-item">
+        <text class="label">病害描述:</text>
+        <text class="value">{{description}}</text>
+      </view>
+    </view>
+    <view class="image-section" wx:if="{{DamageImages.length > 0}}">
+      <view class="image-grid">
+        <view 
+          wx:for="{{DamageImages}}" 
+          wx:key="index"
+          bindtap="previewImage" 
+          data-src="{{item}}" 
+          data-current="{{item}}"
+        >
+          <image 
+            src="{{item}}" 
+            mode="aspectFill" 
+            class="detail-image" 
+          />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 整改信息区域 -->
+  <view class="card2" wx:if="{{disposer || DisposeTime || DisposeMethod || DisposeImages.length > 0}}">
+    <view class="card-header">整改信息</view>
+    <view class="info-grid">
+      <view class="info-item">
+        <text class="label">整改人:</text>
+        <text class="value">{{disposer}}</text>
+      </view>
+      <view class="info-item">
+        <text class="label">整改时间:</text>
+        <text class="value">{{DisposeTime}}</text>
+      </view>
+      <view class="info-item">
+        <text class="label">整改描述:</text>
+        <text class="value">{{DisposeMethod}}</text>
+      </view>
+    </view>
+    <view class="image-section" wx:if="{{DisposeImages.length > 0}}">
+      <view class="image-grid">
+        <view 
+          wx:for="{{DisposeImages}}" 
+          wx:key="index"
+          bindtap="previewImage" 
+          data-src="{{item}}" 
+          data-current="{{item}}"
+        >
+          <image 
+            src="{{item}}" 
+            mode="aspectFill" 
+            class="detail-image" 
+          />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部占位 -->
+  <view class="bottom-placeholder"></view>
+
+  <!-- 固定底部按钮 -->
+  <view class="button-section">
+    <button class="btn btn-secondary" bindtap="goBack">返回地图</button>
+    <button class="btn btn-danger" bindtap="handleRefuse">不通过</button>
+    <button class="btn btn-primary" bindtap="handleRectify">验收通过</button>
+  </view>
+</view>

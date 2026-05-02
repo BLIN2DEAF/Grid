@@ -1,0 +1,169 @@
+<view class="map-container">
+
+<!-- 地图 -->
+<map
+  id="riskMap"
+  class="map"
+  longitude="{{longitude}}"
+  latitude="{{latitude}}"
+  scale="{{scale}}"
+  markers="{{markers}}"
+  bindmarkertap="onMarkerTap"
+  show-location="{{true}}"
+  enable-location="{{true}}"
+  layer-style="1"
+></map>
+
+<!-- 左下角图例 -->
+<view class="legend-left-bottom">
+  <view class="legend-item">
+    <image src="/static/home/地点.png" class="legend-icon" />
+    <text>风险点（未整改）</text>
+  </view>
+  <view class="legend-item">
+    <image src="/static/home/地点2.png" class="legend-icon" />
+    <text>风险点（待核实）</text>
+  </view>
+  <view class="legend-item">
+    <image src="/static/home/重要.png" class="legend-icon" />
+    <text>打卡点（正常）</text>
+  </view>
+  <view class="legend-item">
+    <image src="/static/home/重要2.png" class="legend-icon" />
+    <text>打卡点（有异常）</text>
+  </view>
+</view>
+
+<!-- 右下角竖向开关按钮 -->
+<view class="toggle-right-bottom">
+  <button
+    class="btn-small"
+    bindtap="toggleMyReported"
+  >
+    {{onlyMyReported ? '显示全部风险点' : '我上报的'}}
+  </button>
+  <button class="btn-small" bindtap="togglePointType" data-type="risk">
+    {{showRiskPoints ? '隐藏风险点' : '显示风险点'}}
+  </button>
+  <button class="btn-small" bindtap="togglePointType" data-type="clockin">
+    {{showClockinPoints ? '隐藏打卡点' : '显示打卡点'}}
+  </button>
+</view>
+
+<!-- 底部统计条 -->
+<view class="status-count-bar">{{statusCountText}} ,异常打卡点{{abnormalClockinCount}} 个</view>
+
+<!-- 风险点弹窗 -->
+<view class="popup-overlay {{showPopup ? 'show' : ''}}" bindtap="closePopup">
+  <view class="popup-content" catchtap="preventClose">
+    <view class="risk-info" wx:if="{{selectedMarker}}">
+      <view class="risk-title">{{selectedMarker.title}}</view>
+      <view class="risk-desc">上报人：{{selectedMarker.reporter}}</view>
+      <view class="risk-desc">上报时间：{{selectedMarker.DamageReportTime}}</view>
+      <view class="risk-desc">{{selectedMarker.description}}</view>
+      <view style="color:red;">
+        状态：
+        {{selectedMarker.status === 1 ? '已上报未整改' : '已整改未核实'}}
+      </view>
+    </view>
+    <view class="popup-buttons">
+      <button class="btn-secondary" bindtap="closePopup">关闭</button>
+      <button class="btn-primary" bindtap="goToDetail">查看详情</button>
+    </view>
+  </view>
+</view>
+
+<!-- 打卡点弹窗 -->
+<!-- 打卡点弹窗（UI 优化版，不改功能） -->
+<view class="popup-overlay {{showClockinPopup ? 'show' : ''}}" bindtap="closeClockinPopup">
+  <view class="popup-content popup-card" catchtap="preventClose">
+
+    <!-- 头部：主信息 -->
+    <view class="card-header">
+      <view class="card-title">
+        {{selectedClockinSpot.road_name}}
+      </view>
+      <view class="card-subtitle">
+        {{selectedClockinSpot.direction}} ｜ {{selectedClockinSpot.stake_no}}
+      </view>
+    </view>
+
+    <!-- 信息区 -->
+    <view class="card-section">
+
+      <view class="info-row">
+        <view class="info-label">风险等级</view>
+        <view class="info-value risk-level">
+          {{selectedClockinSpot.risk_description}}
+        </view>
+      </view>
+
+      <view class="info-row">
+        <view class="info-label">病害信息</view>
+        <view class="info-value">
+          {{selectedClockinSpot.supplementary_location || '无'}}
+        </view>
+      </view>
+
+    </view>
+
+    <!-- 分割线 -->
+    <view class="card-divider"></view>
+
+    <!-- 最近打卡信息 -->
+    <view class="card-section">
+
+      <view class="info-row">
+        <view class="info-label">上一次打卡</view>
+        <view class="info-value">
+          {{selectedClockinSpot.latest_record.clockin_time || '暂无'}}
+        </view>
+      </view>
+
+      <view class="info-row">
+        <view class="info-label">打卡人</view>
+        <view class="info-value">
+          {{selectedClockinSpot.latest_record.user_name || '暂无'}}
+        </view>
+      </view>
+
+    </view>
+
+    <!-- 按钮 -->
+    <view class="popup-buttons popup-buttons-right">
+
+<!-- 左：关闭 -->
+<button
+  class="btn-secondary"
+  bindtap="closeClockinPopup"
+>
+  关闭
+</button>
+
+<!-- 右：打卡 -->
+<button
+  class="btn-primary"
+  wx:if="{{selectedClockinSpot.status === 1}}"
+  bindtap="goClockinPage"
+>
+  打卡
+</button>
+
+<!-- 右：整改 -->
+<button
+  class="btn-warning"
+  wx:if="{{selectedClockinSpot.status === 2}}"
+  bindtap="onRectify"
+>
+  整改
+</button>
+
+</view>
+
+
+  </view>
+</view>
+
+
+
+</view>

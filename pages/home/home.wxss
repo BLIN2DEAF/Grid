@@ -1,0 +1,256 @@
+.map-container {
+  width: 100%;
+  height: 100vh; /* ✅ 恢复 vh，让 map 有高度基准 */
+  position: relative;
+  overflow: hidden;
+}
+
+/* 地图下移，给顶部统计条让位（真机稳定写法） */
+.map {
+  position: absolute;
+  top: 72rpx;
+  left: 0;
+  width: 100%;
+  height: calc(100% - 72rpx); /* ✅ 明确高度 */
+  z-index: 1;
+}
+
+/* ===== 顶部打卡点异常统计条 ===== */
+.clockin-abnormal-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 72rpx;
+  line-height: 72rpx;
+  background: #e53935;
+  color: #fff;
+  font-size: 30rpx;
+  text-align: center;
+  font-weight: 600;
+  z-index: 1300;
+}
+
+/* 左下角图例 */
+.legend-left-bottom {
+  position: fixed;
+  bottom: 105rpx;
+  left: 20rpx;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 10rpx;
+  border-radius: 12rpx;
+  z-index: 1100;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+  margin-bottom: 6rpx;
+}
+
+.legend-icon {
+  width: 28rpx;
+  height: 28rpx;
+}
+
+/* 右下角竖向按钮 */
+.toggle-right-bottom {
+  position: fixed;
+  bottom: 105rpx;
+  right: 20rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+  z-index: 1100;
+}
+
+.btn-small {
+  padding: 6rpx 12rpx;
+  border-radius: 10rpx;
+  background: #667eea;
+  color: #fff;
+  border: none;
+  font-size: 28rpx;
+  height: 60rpx;
+  white-space: nowrap;
+}
+
+/* 底部统计条 */
+.status-count-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #21b304;
+  padding: 12rpx 24rpx;
+  font-size: 32rpx;
+  color: #333;
+  text-align: center;
+  font-weight: bold;
+  z-index: 1099;
+}
+
+/* 弹窗 */
+/* =========================
+   弹窗遮罩层
+========================= */
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  z-index: 1000;
+}
+
+.popup-overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* =========================
+   弹窗主体
+========================= */
+.popup-content {
+  width: 90%;
+  max-width: 700rpx;
+  max-height: 80vh;
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 32rpx;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+/* =========================
+   风险点弹窗内容
+========================= */
+.risk-info {
+  margin-bottom: 32rpx;
+}
+
+.risk-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 16rpx;
+}
+
+.risk-desc {
+  font-size: 28rpx;
+  color: #666;
+  line-height: 1.5;
+  margin-bottom: 12rpx;
+}
+
+/* =========================
+   打卡点弹窗卡片结构
+========================= */
+.popup-card {
+  padding: 32rpx;
+}
+
+.card-header {
+  margin-bottom: 24rpx;
+}
+
+.card-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 8rpx;
+}
+
+.card-subtitle {
+  font-size: 26rpx;
+  color: #888;
+}
+
+/* =========================
+   信息区
+========================= */
+.card-section {
+  margin-bottom: 24rpx;
+}
+
+.info-row {
+  display: flex;
+  margin-bottom: 16rpx;
+}
+
+.info-label {
+  width: 160rpx;
+  font-size: 26rpx;
+  color: #999;
+}
+
+.info-value {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333;
+  line-height: 1.5;
+}
+
+.risk-level {
+  color: #e53935;
+  font-weight: 600;
+}
+
+/* =========================
+   分割线
+========================= */
+.card-divider {
+  height: 1rpx;
+  background: #eee;
+  margin: 20rpx 0;
+}
+
+/* =========================
+   弹窗按钮区
+========================= */
+.popup-buttons {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 24rpx;
+}
+
+.popup-buttons-right {
+  justify-content: space-between;
+}
+
+/* =========================
+   按钮样式
+========================= */
+.btn-primary,
+.btn-secondary,
+.btn-warning {
+  flex: 1;
+  height: 72rpx;
+  line-height: 72rpx;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  border: none;
+  text-align: center;
+}
+
+.btn-primary {
+  background: #667eea;
+  color: #fff;
+}
+
+.btn-secondary {
+  background: #f5f5f5;
+  color: #666;
+}
+
+.btn-warning {
+  background: #ff9800;
+  color: #fff;
+}

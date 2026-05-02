@@ -1,0 +1,178 @@
+/* =====================
+ * 页面基础
+ * ===================== */
+ .page {
+  padding: 24rpx;
+  background: #f5f6f8;
+  box-sizing: border-box;
+}
+
+/* =====================
+ * 通用区块
+ * ===================== */
+.section {
+  margin-bottom: 28rpx;
+  margin-top: 150rpx;
+}
+.picsection {
+  margin-bottom: 28rpx;
+}
+.section-title {
+  font-size: 38rpx;
+  font-weight: 800;
+  margin-bottom: 16rpx;
+  color: #222;
+}
+
+/* =====================
+ * 图片列表容器
+ * ===================== */
+.img-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+/* =====================
+ * 病害照片（直接 image）
+ * ===================== */
+.img-list > image {
+  width: 48%;
+  height: 200rpx;
+  border-radius: 12rpx;
+  background: #eee;
+  display: block;
+  object-fit: cover;        /* ✅ 撑满 */
+  overflow: hidden;
+}
+
+/* =====================
+ * 整改照片外壳
+ * ===================== */
+.img-wrapper {
+  width: 48%;
+  height: 200rpx;
+  border-radius: 12rpx;
+  overflow: hidden;
+  position: relative;
+  background: #eee;
+}
+
+/* 整改照片 image（只作用这一层） */
+.img-wrapper image {
+  width: 100%;
+  height: 100%;
+  display: block;           /* ✅ 去白边 */
+  object-fit: cover;        /* ✅ 强制填满 */
+}
+
+/* =====================
+ * 删除按钮
+ * ===================== */
+.delete {
+  position: absolute;
+  top: 6rpx;
+  right: 6rpx;
+  width: 36rpx;
+  height: 36rpx;
+  line-height: 36rpx;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 24rpx;
+  z-index: 2;
+}
+
+/* =====================
+ * 添加图片按钮
+ * ===================== */
+.add {
+  width: 48%;
+  height: 200rpx;
+  border: 2rpx dashed #bbb;
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 56rpx;
+  color: #999;
+  background: #fafafa;
+  box-sizing: border-box;
+}
+
+/* =====================
+ * 病害信息卡片
+ * ===================== */
+.card {
+  background: #fff;
+  padding: 24rpx;
+  border-radius: 16rpx;
+}
+
+.road {
+  font-size: 36rpx;
+  font-weight: 600;
+  margin-bottom: 12rpx;
+}
+
+.desc {
+  font-size: 32rpx;
+  color: #444;
+  margin-bottom: 12rpx;
+  line-height: 1.5;
+}
+
+.meta {
+  font-size: 32rpx;
+  color: #888;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* =====================
+ * 整改说明
+ * ===================== */
+.textarea {
+  width: 100%;
+  height: 150rpx;
+  padding: 16rpx;
+  background: #fff;
+  border-radius: 12rpx;
+  font-size: 32rpx;
+  box-sizing: border-box;
+}
+
+/* =====================
+ * 底部按钮
+ * ===================== */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 40rpx;
+}
+
+.btn {
+  width: 48%;
+}
+
+.back {
+  background: #e0e0e0;
+  color: #333;
+}
+
+.submit {
+  background: #1677ff;
+  color: #fff;
+}
+
+/* =====================
+ * 无数据兜底
+ * ===================== */
+.empty {
+  text-align: center;
+  padding: 120rpx 0;
+  color: #999;
+  font-size: 28rpx;
+}

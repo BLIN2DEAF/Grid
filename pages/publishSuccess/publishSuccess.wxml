@@ -1,0 +1,9 @@
+<view class="container">
+  <view class="success-message">
+    <text class="success-text">提交成功！</text>
+  </view>
+  <view class="button-group">
+    <button class="continue-button" bindtap="continueSubmit">返回继续提交</button>
+    <button class="login-button" bindtap="goToLogin">跳转到地图页面</button>
+  </view>
+</view>

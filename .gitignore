@@ -1,0 +1,17 @@
+# 微信小程序
+node_modules/
+miniprogram_npm/
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# 项目私有配置
+project.private.config.json
+
+# 日志
+*.log
+npm-debug.log*

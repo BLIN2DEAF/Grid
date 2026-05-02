@@ -1,0 +1,53 @@
+<view class="container">
+  <!-- 图片区域 -->
+  <view class="image-section" wx:if="{{images.length > 0}}">
+    <view class="section-title">病害图片</view>
+    <view class="image-grid">
+      <view 
+        class="image-item" 
+        wx:for="{{images}}" 
+        wx:key="index"
+        bindtap="previewImage" 
+        data-src="{{item}}" 
+        data-current="{{item}}"
+      >
+        <image 
+          src="{{item}}" 
+          mode="aspectFill" 
+          class="detail-image" 
+        />
+      </view>
+    </view>
+  </view>
+  <!-- 基本信息区域 -->
+  <view class="info-section">
+    <view class="section-title">基本信息</view>
+    <view class="info-item">
+      <text class="label">位 置:</text>
+      <text class="value">{{location}}</text>
+    </view>
+    <view class="info-item">
+      <text class="label">上报人:</text>
+      <text class="value">{{reporter}}</text>
+    </view>
+    <view class="info-item">
+      <text class="label">上报时间:</text>
+      <text class="value">    {{reportTime}}</text>
+    </view>
+    <view class="info-item description-item">
+      <text class="label">描 述:</text>
+      <text class="value">{{description}}</text>
+    </view>
+  </view>
+
+
+
+  <!-- 底部占位，防止内容被按钮遮挡 -->
+  <view class="bottom-placeholder"></view>
+
+  <!-- 固定底部按钮 -->
+  <view class="button-section">
+    <button class="btn btn-secondary" bindtap="goBack">返回地图</button>
+    <button class="btn btn-primary" bindtap="handleRectify">整改</button>
+  </view>
+</view>

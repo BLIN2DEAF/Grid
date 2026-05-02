@@ -1,0 +1,56 @@
+<view class="container">
+  <!-- 标题 -->
+  <view class="logo">
+    <image class="logo-image" src="/static/login/logo.png"></image>
+  </view>
+  <view class="title">
+    <text class="title-text">四川公司养护巡查管理</text>
+  </view>
+  
+  <!-- 登录表单 -->
+  <view class="form-container">
+    <!-- 手机号输入框 -->
+    <view class="input-group">
+      <view class="input-wrapper">
+        <input 
+          class="input-field" 
+          type="number" 
+          placeholder="请输入手机号" 
+          value="{{phoneNumber}}"
+          bindinput="onPhoneInput"
+          maxlength="11"
+        />
+      </view>
+    </view>
+    
+    <!-- 验证码输入框 -->
+    <view class="input-group">
+      <view class="input-wrapper">
+        <input 
+          class="input-field code-input" 
+          type="number" 
+          placeholder="验证码" 
+          value="{{verifyCode}}"
+          bindinput="onCodeInput"
+          maxlength="4"
+        />
+        <button 
+          class="code-btn {{canGetCode ? 'active' : 'disabled'}}" 
+          bindtap="getVerifyCode"
+          disabled="{{!canGetCode}}"
+        >
+          {{codeBtnText}}
+        </button>
+      </view>
+    </view>
+    
+    <!-- 登录按钮 -->
+    <button 
+      class="login-btn {{canLogin ? 'active' : 'disabled'}}" 
+      bindtap="login"
+      disabled="{{!canLogin}}"
+    >
+      登录
+    </button>
+  </view>
+</view>

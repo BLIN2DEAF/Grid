@@ -1,0 +1,46 @@
+.container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #f8f8f8;
+}
+
+.header {
+  background-color: #fff;
+  padding: 20rpx 30rpx 30rpx;
+  border-bottom: 1rpx solid #eee;
+  /* 不使用 sticky，直接固定高度布局 */
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+/* 关键：直接设置 scroll-view 的高度 */
+.content-scroll {
+  flex: 1;
+  /* 或者使用固定计算高度 */
+  height: calc(100vh - 200rpx); /* 200rpx 是 header + footer 的大概高度 */
+  padding: 30rpx;
+}
+
+.article {
+  background-color: #fff;
+  border-radius: 10rpx;
+  padding: 40rpx 30rpx;
+}
+
+/* ... 其他样式保持不变 ... */
+
+.footer {
+  background-color: #fff;
+  padding: 30rpx;
+  border-top: 1rpx solid #eee;
+  /* 固定在底部的备选方案 */
+  /* position: fixed; */
+  /* bottom: 0; */
+  /* left: 0; */
+  /* right: 0; */
+}

@@ -1,0 +1,414 @@
+page {
+  height: 100vh;
+  overflow: hidden;
+  background: #f5f7fa;
+}
+
+scroll-view {
+  height: 100vh;
+}
+
+.container {
+  padding: 0 0rpx 0rpx;
+  box-sizing: border-box;
+  padding-bottom: 140rpx; /* 添加底部内边距，防止内容被底部按钮遮挡 */
+  color: rgb(97, 95, 95);
+}
+
+.main-card {
+  width: 100%;
+  background: #ffffff;
+  border-radius: 20rpx;
+  margin: 80rpx 0 0rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+/* 照片区 */
+.photo-section {
+  padding: 10rpx 10rpx 0;
+}
+
+/* 历史照片 - 居中显示 */
+.history-section {
+  margin-bottom: 32rpx;
+}
+
+.history-img-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 24rpx;
+}
+
+.history-img {
+  width: 340rpx;
+  height: 240rpx;
+  border-radius: 16rpx;
+  background: #f0f2f5;
+}
+
+/* 信息区 */
+.info-section {
+  padding: 0 10rpx 10rpx;
+  box-sizing: border-box;
+}
+
+.main-title {
+  font-size: 44rpx;
+  font-weight: bold;
+  color: #333;
+  line-height: 62rpx;
+  margin-bottom: 28rpx;
+  text-align: center;
+  padding: 0 16rpx;
+  box-sizing: border-box;
+  word-break: break-all;
+  overflow-wrap: break-word;
+  overflow: hidden;
+}
+
+/* 通用信息行 */
+.info-row {
+  display: flex;
+  margin-bottom: 20rpx;
+  font-size: 30rpx;
+  line-height: 44rpx;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.info-row .label {
+  width: 140rpx;
+  color: #666;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.info-row .value {
+  flex: 1;
+  color: #333;
+  word-break: break-all;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: calc(100% - 140rpx);
+}
+
+/* 现场照片 - 放在补充位置下面 */
+.upload-section-bottom {
+  margin-top: 10rpx;
+  padding-top: 5rpx;
+  border-top: 1px solid #f0f0f0;
+  margin-bottom: 0rpx; /* 减小底部间距，让备注更贴近 */
+}
+
+.card-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0rpx;
+}
+
+.small-title {
+  font-size: 32rpx;
+  margin-left: 8rpx; /* 与上传图片列表对齐 */
+  margin-top: 0; /* 确保没有上边距 */
+  margin-bottom: 8rpx; /* 减小底部边距 */
+}
+
+/* 现场照片布局 */
+.upload-img-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx 10rpx;
+  padding: 0 3rpx;
+  margin-bottom: 8rpx; /* 减小与备注输入框间距 */
+}
+
+.img-box,
+.add-img-box {
+  width: calc((100% - 50rpx) / 4);
+  height: 180rpx;
+  position: relative;
+  border-radius: 16rpx;
+  overflow: hidden;
+  background: #f8f9fa;
+  box-sizing: border-box;
+}
+
+.upload-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.delete-btn {
+  position: absolute;
+  top: -10rpx;
+  right: -10rpx;
+  width: 48rpx;
+  height: 48rpx;
+  background: rgba(0,0,0,0.7);
+  color: #fff;
+  font-size: 36rpx;
+  line-height: 48rpx;
+  text-align: center;
+  border-radius: 50%;
+  z-index: 2;
+}
+
+.add-img-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px dashed #c0c4cc;
+}
+
+.add-icon {
+  font-size: 100rpx;
+  color: #b0b7c2;
+}
+
+/* 备注 */
+.remark-card {
+  background: #ffffff;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.05);
+  margin: 0 8rpx; /* 与上传图片列表对齐 */
+  margin-top: 0; /* 去掉上边距 */
+  width: 100%;
+  height: 50rpx;
+  border: 2rpx solid #e0e3e9; /* 添加边框 */
+}
+
+.remark {
+  border: none; /* 确保textarea自身无边框 */
+outline: none; /* 去掉焦点边框 */
+  margin: 0;
+  padding: 20rpx 24rpx; /* 减小内边距 */
+  font-size: 30rpx;
+  line-height: 40rpx; /* 减小行高 */
+  min-height: 120rpx; /* 减小最小高度 */
+  max-height: 120rpx; /* 减小最大高度 */
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  box-sizing: border-box;
+  word-break: break-all;
+  overflow-wrap: break-word;
+  width: 100%;
+}
+.remark:focus {
+  background: #ffffff; /* 聚焦时改变背景色 */
+  box-shadow: inset 0 0 8rpx rgba(0, 111, 255, 0.1); /* 添加内阴影效果 */
+}
+/* 底部 */
+.footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20rpx 32rpx;
+  background: #fff;
+  display: flex;
+  gap: 20rpx;
+  box-shadow: 0 -4rpx 12rpx rgba(0,0,0,0.04);
+  z-index: 10;
+  box-sizing: border-box;
+}
+
+.btn {
+  flex: 1;
+  height: 100rpx;
+  line-height: 92rpx;
+  font-size: 32rpx;
+  border-radius: 16rpx;
+}
+
+.btn-cancel {
+  background: #f5f5f5;
+  color: #666;
+}
+
+.btn-primary {
+  background: #006fff;
+  color: white;
+}
+.kkk{
+  height: 20%;
+  width: 90%;
+}
+/* 成功弹窗样式 */
+.success-modal {
+  text-align: center;
+}
+
+.success-modal .modal-content {
+  font-size: 30rpx;
+  color: #333;
+  line-height: 1.6;
+  padding: 20rpx 0;
+}
+
+/* 加载状态 */
+.btn-primary[disabled] {
+  opacity: 0.6;
+}
+/* 成功动画 */
+.success-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.95);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s;
+}
+
+.success-animation {
+  text-align: center;
+  animation: scaleIn 0.5s ease-out;
+}
+
+.success-icon {
+  width: 120rpx;
+  height: 120rpx;
+  background: #52c41a;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 60rpx;
+  font-weight: bold;
+  margin: 0 auto 40rpx;
+  animation: checkmark 0.5s ease-out 0.2s both;
+}
+
+.success-text {
+  font-size: 36rpx;
+  color: #52c41a;
+  font-weight: bold;
+  animation: slideUp 0.5s ease-out 0.5s both;
+  opacity: 0;
+}
+
+/* 提交中蒙层 */
+.submitting-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.9);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.submitting-content {
+  text-align: center;
+  animation: fadeIn 0.3s;
+}
+
+.loading-spinner.large {
+  width: 80rpx;
+  height: 80rpx;
+  border: 8rpx solid #f3f3f3;
+  border-top: 8rpx solid #4a90e2;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 30rpx;
+}
+
+.submitting-text {
+  font-size: 32rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+/* 按钮加载状态 */
+.button-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20rpx;
+}
+
+.button-spinner {
+  width: 30rpx;
+  height: 30rpx;
+  border: 4rpx solid rgba(255, 255, 255, 0.3);
+  border-top: 4rpx solid white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.btn-disabled {
+  opacity: 0.7;
+  background: #4a90e2 !important;
+}
+
+/* 返回按钮样式 */
+.btn-cancel {
+  background: #f5f5f5;
+  color: #666;
+  border: 2rpx solid #e0e0e0;
+}
+
+.btn-cancel:active {
+  background: #e8e8e8;
+}
+
+/* 动画 */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { 
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to { 
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes checkmark {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

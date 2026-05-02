@@ -1,0 +1,99 @@
+<view class="page" wx:if="{{record}}">
+
+<!-- 病害照片 -->
+<view class="section">
+  <view class="section-title">病害照片</view>
+
+  <view class="img-list">
+    <image
+      wx:for="{{record.images}}"
+      wx:key="index"
+      src="{{item}}"
+      mode="aspectFill"
+      data-index="{{index}}"
+      bindtap="previewRecordImage"
+    />
+  </view>
+</view>
+
+<!-- 病害信息 -->
+<view class="card">
+
+<view class="road">
+  {{record.road_name || ''}}
+  {{record.direction || ''}}
+  {{record.pile_no || ''}}
+</view>
+
+<view class="desc">
+  病害描述：{{record.remark || record.description || '暂无描述'}}
+</view>
+
+<view class="meta">
+  <text>
+    报告人：{{record.user.userName || record.user_name || '未知'}}
+  </text>
+  <text>
+    时间：{{record.clockin_time || ''}}
+  </text>
+</view>
+
+</view>
+
+
+<!-- 整改照片 -->
+<view class="picsection">
+  <view class="section-title">整改照片</view>
+
+  <view class="img-list">
+    <view
+      class="img-wrapper"
+      wx:for="{{disposeImages}}"
+      wx:key="index"
+    >
+      <image
+        src="{{item.url}}"
+        mode="aspectFill"
+        data-index="{{index}}"
+        bindtap="previewDisposeImage"
+      />
+      <view
+        class="delete"
+        data-index="{{index}}"
+        bindtap="deleteImage"
+      >×</view>
+    </view>
+
+    <view
+  class="add"
+  wx:if="{{disposeImages.length < 4}}"
+  bindtap="chooseDisposeImage"
+>
+  +
+</view>
+
+  </view>
+</view>
+
+<!-- 整改说明 -->
+<view class="picsection">
+  <view class="section-title">整改说明</view>
+  <textarea
+    class="textarea"
+    placeholder="请输入整改措施说明"
+    bindinput="onDisposeInput"
+  />
+</view>
+
+<!-- 底部按钮 -->
+<view class="footer">
+  <button class="btn back" bindtap="goBack">返回</button>
+  <button class="btn submit" bindtap="submitDispose">提交整改</button>
+</view>
+
+</view>
+
+<!-- 无数据兜底 -->
+<view class="empty" wx:else>
+暂无待整改记录
+</view>

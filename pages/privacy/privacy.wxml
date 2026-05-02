@@ -1,0 +1,145 @@
+<view class="container">
+  <!-- 页面标题 - 固定在顶部 -->
+  <view class="header">
+    <text class="title">隐私政策</text>
+  </view>
+
+  <!-- 滚动内容区域 - 使用固定高度确保能滚动 -->
+  <scroll-view class="content-scroll" scroll-y="true" enhanced="true" style="height: calc(100vh - 200rpx);">
+    <view class="article">
+      <!-- 保持原有的所有 section 内容不变 -->
+      <view class="section">
+        <text class="section-title">1. 引言</text>
+        <text class="section-content">
+          欢迎使用四川公司养护巡查管理系统！我们非常重视您的隐私保护和个人信息保护。在使用我们的服务前，请您仔细阅读并充分理解本《隐私政策》...
+        </text>
+      </view>
+      <!-- ... 其他 section 内容保持不变 ... -->
+      <view class="section">
+        <text class="section-title">2. 信息收集和使用</text>
+        <text class="section-content">
+          在您使用我们的服务过程中，我们可能会收集以下信息：
+        </text>
+        <text class="section-subcontent">
+          2.1 您主动提供的信息：包括您的手机号码、验证码等，用于账户注册和登录。
+        </text>
+        <text class="section-subcontent">
+          2.2 设备信息：为了更好地为您提供服务，我们可能会收集您设备的相关信息，包括设备型号、操作系统版本、设备标识符等。
+        </text>
+        <text class="section-subcontent">
+          2.3 使用信息：我们会收集您使用我们服务时产生的相关信息，包括您使用的功能、访问时间等，以便我们改进服务质量。
+        </text>
+      </view>
+
+      <!-- 为了测试滚动功能，添加更多内容 -->
+      <view class="section">
+        <text class="section-title">3. 信息使用目的</text>
+        <text class="section-content">
+          我们收集和使用您的个人信息，主要用于以下目的：
+        </text>
+        <text class="section-subcontent">
+          3.1 为您提供、维护和改进我们的服务，包括账号注册、登录验证、身份识别等；
+        </text>
+        <text class="section-subcontent">
+          3.2 处理您的请求和交易，响应您的服务需求；
+        </text>
+        <text class="section-subcontent">
+          3.3 保障服务安全，预防、发现和处理欺诈、安全风险；
+        </text>
+        <text class="section-subcontent">
+          3.4 改善我们的产品和服务，为您提供更好的用户体验；
+        </text>
+        <text class="section-subcontent">
+          3.5 遵守适用的法律法规、法律程序、诉讼或政府主管部门强制性要求。
+        </text>
+      </view>
+
+      <view class="section">
+        <text class="section-title">4. 信息共享与披露</text>
+        <text class="section-content">
+          我们不会向第三方出售、出租、共享或以其他方式披露您的个人信息，除非：
+        </text>
+        <text class="section-subcontent">
+          4.1 获得您的明确同意；
+        </text>
+        <text class="section-subcontent">
+          4.2 为提供您要求的服务所必需；
+        </text>
+        <text class="section-subcontent">
+          4.3 根据法律法规、法律程序、诉讼或政府主管部门强制性要求；
+        </text>
+        <text class="section-subcontent">
+          4.4 在涉及合并、收购或破产清算时。
+        </text>
+      </view>
+
+      <!-- 添加更多内容确保页面足够长 -->
+      <view class="section">
+        <text class="section-title">5. 信息存储与安全</text>
+        <text class="section-content">
+          5.1 我们会按照法律法规规定，将您的个人信息存储在安全的服务器上，并采用符合业界标准的安全防护措施保护您的个人信息。
+        </text>
+        <text class="section-subcontent">
+          5.2 我们会采取合理的安全措施来保护您的个人信息，防止数据遭到未经授权的访问、公开披露、使用、修改、损坏或丢失。
+        </text>
+        <text class="section-subcontent">
+          5.3 您的个人信息将在为实现服务目的所必需的时间内保留，除非需要延长保留期或受到法律的允许。
+        </text>
+      </view>
+
+      <view class="section">
+        <text class="section-title">6. 您的权利</text>
+        <text class="section-content">
+          您对自己的个人信息享有以下权利：
+        </text>
+        <text class="section-subcontent">
+          6.1 访问权：您有权访问我们持有的关于您的个人信息；
+        </text>
+        <text class="section-subcontent">
+          6.2 更正权：您有权要求我们更正您的不准确的个人信息；
+        </text>
+        <text class="section-subcontent">
+          6.3 删除权：在符合法律法规规定的情况下，您有权要求我们删除您的个人信息；
+        </text>
+        <text class="section-subcontent">
+          6.4 撤回同意：您有权随时撤回您之前给予我们的同意；
+        </text>
+        <text class="section-subcontent">
+          6.5 投诉权：如果您对我们的个人信息处理有任何疑问或担忧，您有权向我们投诉。
+        </text>
+      </view>
+
+      <view class="section">
+        <text class="section-title">7. 第三方服务</text>
+        <text class="section-content">
+          我们的服务可能包含指向第三方网站、服务或应用的链接。我们不对这些第三方的隐私实践负责。我们建议您查看这些第三方的隐私政策。
+        </text>
+      </view>
+
+      <view class="section">
+        <text class="section-title">8. 政策更新</text>
+        <text class="section-content">
+          我们可能会不时更新本隐私政策。当我们对本政策进行重大变更时，我们会通过适当的方式通知您，例如在应用内发布通知或通过其他联系方式。
+        </text>
+      </view>
+
+      <view class="section">
+        <text class="section-title">9. 联系我们</text>
+        <text class="section-content">
+          如果您对本隐私政策有任何疑问、意见或建议，请通过以下方式联系我们：
+        </text>
+        <text class="section-subcontent">
+          联系方式：请联系四川公司相关部门
+        </text>
+        <text class="section-subcontent">
+          如果您对我们的回复不满意，特别是您认为我们的个人信息处理行为损害了您的合法权益，您还可以向网信、电信、公安及市场监管等监管部门进行投诉或举报。
+        </text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 底部按钮 - 固定在底部 -->
+  <view class="footer">
+    <button class="btn-back" bindtap="goBack">返回</button>
+  </view>
+</view>

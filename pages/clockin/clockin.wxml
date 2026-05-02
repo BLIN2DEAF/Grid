@@ -1,0 +1,127 @@
+<view class="container">
+
+<!-- 成功动画蒙层 -->
+<view class="success-overlay" wx:if="{{showSuccessAnimation}}">
+  <view class="success-animation">
+    <view class="success-icon">✓</view>
+    <text class="success-text">打卡成功！</text>
+  </view>
+</view>
+
+<!-- 主卡片：照片 + 信息 -->
+<view class="card main-card">
+
+  <!-- 照片区 -->
+  <view class="photo-section">
+
+    <!-- 历史照片 - 居中 -->
+    <view class="history-section" wx:if="{{serverImages.length > 0}}">
+      <view class="history-img-container">
+        <image
+          wx:for="{{serverImages}}"
+          wx:key="*this"
+          src="{{item}}"
+          mode="aspectFill"
+          data-src="{{item}}"
+          data-from="server"
+          bindtap="previewImage"
+          class="history-img"
+        />
+      </view>
+    </view>
+
+  </view>
+
+  <!-- 信息区 -->
+  <view class="info-section">
+    <!-- 主位置信息：加粗放大 -->
+    <view class="main-title">
+      {{spot.road_name}} {{spot.direction}} {{spot.stake_no}}
+    </view>
+
+    <!-- 风险描述 -->
+    <view class="info-row">
+      <text class="label">风险等级</text>
+      <text class="value">{{spot.risk_description}}</text>
+    </view>
+
+    <!-- 补充位置 -->
+    <view class="info-row" wx:if="{{spot.supplementary_location}}">
+      <text class="label">详情</text>
+      <text class="value">{{spot.supplementary_location}}</text>
+    </view>
+
+    <!-- 现场照片模块移到这里（补充位置下面） -->
+    <view class="upload-section-bottom">
+      <view class="card-title small-title">现场打卡照片（最多4张）</view>
+      <view class="img-list upload-img-list">
+        <view
+          class="img-box"
+          wx:for="{{uploadImages}}"
+          wx:key="index"
+        >
+          <image
+            src="{{item.url}}"
+            mode="aspectFill"
+            data-src="{{item}}"
+            data-from="upload"
+            bindtap="previewImage"
+            class="upload-img"
+          />
+          <text class="delete-btn" data-index="{{index}}" bindtap="deleteImage">×</text>
+        </view>
+
+        <view
+          class="add-img-box"
+          wx:if="{{uploadImages.length < 4}}"
+          bindtap="chooseImage"
+        >
+          <text class="add-icon">+</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+</view>
+
+<!-- 备注输入框 -->
+<view class="kkk">
+  <view class="card-title small-title">打卡情况</view>
+  <view class="card remark-card">
+    <textarea
+      class="remark"
+      maxlength="60"
+      placeholder="请输入打卡情况（限60字）"
+      value="{{remark}}"
+      bindinput="onRemarkInput"
+      auto-height
+      cursor-spacing="12"
+    />
+  </view>
+</view>
+
+<!-- 提交状态提示 -->
+<view class="submitting-overlay" wx:if="{{isSubmitting}}">
+  <view class="submitting-content">
+    <view class="loading-spinner large"></view>
+    <text class="submitting-text">{{nfcText}}</text>
+  </view>
+</view>
+
+<!-- 底部按钮 -->
+<view class="footer">
+  <button class="btn btn-cancel" bindtap="goBack">返回</button>
+  <button 
+    class="btn btn-primary {{isSubmitting ? 'btn-disabled' : ''}}" 
+    bindtap="startNFCCheck" 
+    disabled="{{nfcChecking || isSubmitting}}"
+  >
+    <text wx:if="{{!isSubmitting}}">{{nfcText}}</text>
+    <view wx:else class="button-loading">
+      <view class="button-spinner"></view>
+      <text>提交中...</text>
+    </view>
+  </button>
+</view>
+
+</view>

@@ -1,0 +1,23 @@
+<view class="container">
+  <view class="image-upload-section">
+    <view class="image-upload" wx:for="{{images}}" wx:key="index">
+      <image src="{{item.url}}" mode="aspectFill" class="uploaded-image" />
+      <progress percent="{{item.progress}}" show-info="{{item.progress > 0}}" class="progress-bar" />
+      <button class="delete-button" bindtap="deleteImage" data-index="{{index}}">删除</button>
+    </view>
+    <button class="upload-button" bindtap="chooseImage" disabled="{{images.length >= 2}}">拍照上传图片 (最多2张)</button>
+  </view>
+
+  <view class="location-section">
+    <text class="location-text" >当前位置: {{location}}</text>
+  </view>
+  <view class="description-section">
+    <textarea class="description-input" placeholder="输入整改情况" value="{{description}}" bindinput="bindDescriptionInput" />
+    <text class="tip-text">请认真辨别AI生成的内容，如有差错请手动修改。</text>
+  </view>
+  
+  <view class="button-group">
+  <button class="return-button" bindtap="goBack">返回</button>
+  <button class="submit-button" bindtap="submitForm">提交整改</button>
+</view>
+</view>
